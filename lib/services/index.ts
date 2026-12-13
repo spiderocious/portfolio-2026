@@ -9,7 +9,7 @@ export * as chatsService from "./chats";
 export * as systemContextService from "./system-context";
 export * as storageService from "./storage";
 export * as hashnodeService from "./hashnode";
-export * as llmService from "./llm";
+export { aiService } from "./ai";
 export * as statsService from "./stats";
 
 export * from "./types";

@@ -6,7 +6,7 @@ import {
   getConversationHistory,
 } from "@/lib/services/chats";
 import { getAssembledSystemPrompt } from "@/lib/services/system-context";
-import { streamChatResponse } from "@/lib/services/llm";
+import { aiService } from "@/lib/services/ai";
 
 export const runtime = "nodejs";
 
@@ -68,7 +68,7 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  if (!process.env.OPENAI_API_KEY) {
+  if (!aiService.isConfigured()) {
     return NextResponse.json({ error: "llm not configured" }, { status: 503 });
   }
 
@@ -86,7 +86,7 @@ export async function POST(req: NextRequest) {
     
     const promptWithDate = `${effectivePrompt}\n\nCurrent date: ${new Date().toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}`;
 
-    const sourceStream = await streamChatResponse(history, promptWithDate);
+    const sourceStream = await aiService.streamChatResponse(history, promptWithDate);
 
     // Tee the stream so we can collect the full assistant response and persist it
     let full = "";
